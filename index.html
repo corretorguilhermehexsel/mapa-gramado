@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Interativo de Gramado</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; width: 100%; }
+    .popup {
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    .popup img {
+      width: 200px;
+      border-radius: 10px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script>
+    // Cria o mapa centralizado em Gramado
+    var map = L.map('map').setView([-29.378, -50.875], 14);
+
+    // Adiciona o mapa base do OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Marcadores de exemplo (tu pode adicionar quantos quiser)
+    var imoveis = [
+      {
+        nome: "Casa Geminada RUA GIL",
+        coords: [-29.367946, -50.87350],
+        preco: "R$ 1.175.000,00",
+	metragem: "173m²", 
+        iptu: "Iptu: R$ 3.500,00",
+	condominio: "Condomínio: R$ 525,00",
+        dormitorios: "3 dormitórios (2 suítes)",
+	vagas: "2 vagas",
+	infra: "Pátio",
+        img: "https://resizedimgs.vivareal.com/img/vr-listing/fd2513fa731465770ba3bacec8cf5613/casa-com-3-quartos-a-venda-173m-no-vila-suica-gramado.webp?action=fit-in&dimension=870x707",
+	link: "https://www.zapimoveis.com.br/imovel/venda-casa-3-quartos-mobiliado-vila-suica-gramado-rs-173m2-id-2825435038/"
+      },
+      {
+        nome: "Casa Geminada RUA GIL 2",
+        coords: [-29.3681, -50.873248],
+        preco: "R$ 1.190.000,00",
+	metragem: "173m²", 
+        iptu: "Iptu: R$ 2.500,00",
+	condominio: "Condomínio: R$ 450,00",
+        dormitorios: "4 dormitórios (2 suítes)",
+	vagas: "2 vagas",
+	infra: "Mobiliado com Pátio",
+	img: "https://resizedimgs.vivareal.com/img/vr-listing/96785b1c79116986e2d08770eb83c4e9/casa-com-4-quartos-a-venda-173m-no-vila-suica-gramado.webp?action=fit-in&dimension=870x707",
+	link: "https://www.zapimoveis.com.br/imovel/venda-casa-4-quartos-mobiliado-vila-suica-gramado-rs-173m2-id-2791914838"
+      },
+      {
+        nome: "Casa Geminada LAGOS DE GRAMADO",
+        coords: [-29.366474, -50.884566],
+        preco: "R$ 1.390.000,00",
+	metragem: "100m²", 
+        iptu: "Iptu: R$ 1.200,00",
+	condominio: "",
+        dormitorios: "3 dormitórios (1 suíte)",
+	vagas: "1 vaga",
+	infra: "Pátio",
+	img: "https://resizedimgs.zapimoveis.com.br/img/vr-listing/df8716377c5e8ebd57b78e5a7ff3666c/casa-com-3-quartos-a-venda-100m-no-floresta-gramado.webp?action=fit-in&dimension=870x707",
+	link: "https://www.zapimoveis.com.br/imovel/venda-casa-3-quartos-mobiliado-lagos-de-gramado-gramado-rs-100m2-id-2614383199/?source=ranking%2Crp"
+      },
+      {
+        nome: "Casa Tijolinho à vista",
+        coords: [-29.384647, -50.884958],
+        preco: "R$ 1.210.000,00",
+	metragem: "170m²", 
+        iptu: "Iptu: R$ 1.500,00",
+	condominio: "Condomínio: R$ 200,00",
+        dormitorios: "3 dormitórios (1 suíte)",
+	vagas: "2 vaga",
+	infra: "Pátio",
+	img: "https://resizedimgs.zapimoveis.com.br/img/vr-listing/b975ed985617d3adfbd77f3f84198eee/casa-com-3-quartos-a-venda-170m-no-planalto-gramado.webp?action=fit-in&dimension=870x707",
+	link: "https://www.zapimoveis.com.br/imovel/venda-casa-3-quartos-mobiliado-bavaria-gramado-rs-170m2-id-2796835537/"
+      }
+    ];
+
+    // Adiciona os pontos no mapa
+    imoveis.forEach(imovel => {
+      L.marker(imovel.coords)
+        .addTo(map)
+        .bindPopup(`
+          <div class="popup">
+            <img src="${imovel.img}" alt="${imovel.nome}">
+            <h3>${imovel.nome}</h3>
+            <p><b>${imovel.preco}</b></p>
+            <p>${imovel.metragem}</p>
+	    <p>${imovel.dormitorios}</p>
+	    <p>${imovel.vagas}</p>
+	    <p>${imovel.iptu}</p>
+	    <p>${imovel.condominio}</p>
+	    <p>${imovel.infra}</p>
+	    <a href="${imovel.link}" target="_blank">Ver Imóvel 🔗</a>
+          </div>
+        `);
+    });
+  </script>
+</body>
+</html>
